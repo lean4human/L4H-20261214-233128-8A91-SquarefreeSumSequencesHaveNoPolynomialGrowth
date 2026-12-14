@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4f425a828fb17e6c0feff00287fd1eccc7dfed485799507ae96d12a125ab5c6a",
-      "source": {
-        "revision": "fb1ae7985d7ff00bd1e562d1edf13f4f1cd57497",
-        "path": "README.md",
-        "sha256": "0a8fe4b5ecf5ecfe471092dfae66cc7af4ff200616e4d0cb289a75be0589bd6b",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 179 (PDF page 9), paragraph beginning “It is easy to see that there is an infinite sequence”, specifically its final sentence on polynomial growth.",
-        "prior_credit": "Erdős gave the polynomial-growth conjecture and noted exponential constructions. Van Doorn and Tao obtained a subexponential construction in Theorem 7 and a polynomial lower bound in Theorem 8 of their first preprint. Their second version reports the stronger lower bound from Konyagin’s finite-set estimate. These bounds leave the unrestricted polynomial-growth conjecture open in the cited treatments."
-      },
       "reading": {
         "en": {
           "statement": "Erdős conjectured that no infinite strictly increasing sequence of positive integers $1\\le a_1<a_2<\\cdots$ has both of the following properties. Every sum $a_i+a_j$ with $1\\le i\\le j$ is squarefree, and there exist integers $C\\ge1$ and $d\\ge0$ such that $a_n\\le Cn^d$ for every $n\\ge1$.",
@@ -35,7 +23,43 @@
           "title": "厄尔德什关于无平方因子和序列不能以多项式速度增长的猜想",
           "value": "当任意二元和都须避开所有素数平方因子时，即便允许同一项相加，也要问这样的无限集能在正整数中排得多密。这个猜想检验该限制是否迫使序列超出每一个多项式上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a₁=1 被允许，i=j 受检，a₀ 只标记起点。n=1 纳入增长界，d=0 的常数界也在量化范围内。",
+        "correspondence": {
+          "conclusion": "原猜想否认满足上述条件的序列存在。反驳这个否定即可给出原问题所问的多项式增长实例。",
+          "correspondence": "补零与限制到正下标在序列上互逆。每个二元和逐项保留，任一最终多项式界可用放大常数覆盖有限前缀。因此两个存在断言等价，取否定后仍然等价。",
+          "definitions": "自然数函数以 a(0)=0 扩展正整数序列。Squarefree 对正整数和等价于每个素数的平方都不整除它。",
+          "hypotheses": "一条无限严格递增正整数序列。每个 1≤i≤j 的和都无平方因子。存在一对固定的 C≥1、d≥0，使所有 n≥1 都有 aₙ≤Cnᵈ。",
+          "reviewer": "site-review-9cvdcR3KfIxwqSAiGE-O4EpZUMeGCImh92aJv5OCc80",
+          "scope": "本题审查第 179 页多项式猜想。第 179 页最后一行到第 180 页首段的低半余数问另有完整的书面否证，位置和推导记在本次结论中。",
+          "source_statement": "Er81h 印刷第 179 页末，始于 “It is easy to see that there is an infinite sequence A” 的完整一段，目标以最后一句 “I do not expect that there is such a sequence of polynomial growth.” 为准。"
+        },
+        "dependencies": "原刊印刷第 179 页与固定目标是等价性依据。冻结文件以 Mathlib 的 StrictMono 与 Squarefree 表达数学条件。v1 和 v2 分别作为增长界的出处。此次对 Lean 只作静态文本核对。",
+        "domains": "下标和项在 Lean 用 ℕ。a(0)=0 和 StrictMono 保证所有正下标对应正项。C、d 为自然数，固定次数多项式或最终大 O 界可规范成这一域上的界。",
+        "evidence": {
+          "audit_sha256": "081b56c98f905a95c937710aa166766bdec804a7e61c2a58b4cacc47e0aa489a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "273b95a0732f17ecaf9b9155be125db6b7db2926cba68480eff527c01b50cbed"
+        },
+        "nonvacuity": "原文记有指数增长例子，v1 定理 7 和第 4.3 节进一步给出包含对角的次指数例子。增长界单独也可由 aₙ=n 实现。",
+        "preparer": "site-publication-fb1ae7985d7ff00bd1e562d1edf13f4f1cd57497",
+        "reviewer": "site-review-9cvdcR3KfIxwqSAiGE-O4EpZUMeGCImh92aJv5OCc80",
+        "source_sha256": "0a8fe4b5ecf5ecfe471092dfae66cc7af4ff200616e4d0cb289a75be0589bd6b",
+        "target_digest": "4f425a828fb17e6c0feff00287fd1eccc7dfed485799507ae96d12a125ab5c6a"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 179 (PDF page 9), paragraph beginning “It is easy to see that there is an infinite sequence”, specifically its final sentence on polynomial growth.",
+        "path": "README.md",
+        "prior_credit": "Erdős gave the polynomial-growth conjecture and noted exponential constructions. Van Doorn and Tao obtained a subexponential construction in Theorem 7 and a polynomial lower bound in Theorem 8 of their first preprint. Their second version reports the stronger lower bound from Konyagin’s finite-set estimate. These bounds leave the unrestricted polynomial-growth conjecture open in the cited treatments.",
+        "revision": "fb1ae7985d7ff00bd1e562d1edf13f4f1cd57497",
+        "sha256": "0a8fe4b5ecf5ecfe471092dfae66cc7af4ff200616e4d0cb289a75be0589bd6b"
+      },
+      "state": "ready",
+      "target_digest": "4f425a828fb17e6c0feff00287fd1eccc7dfed485799507ae96d12a125ab5c6a"
     }
   }
 }

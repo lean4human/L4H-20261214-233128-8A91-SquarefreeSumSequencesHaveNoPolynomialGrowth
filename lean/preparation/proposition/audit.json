@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "否定涵盖每个允许的次数和常数，指数增长实例与该否定相容。",
+      "clause": "negated-existence",
+      "conclusion": "证明目标就排除所有此类多项式增长序列。否证目标即得到一列满足这些条件的反例。",
+      "definitions": "序列以正整数为实际索引。用自然数函数和零位标记对应原稿。",
+      "dependencies": "对应关系由目标顶层否定、存在和合取的作用域，以及其余各条的双向对应给出。",
+      "hypotheses": "存在断言里合取严格递增、正下标二元和无平方因子及统一多项式界。",
+      "nonvacuity": "原刊同段给出指数增长的存在性，后续 v1 定理 7 还给出包含对角的次指数实例。",
+      "quantifiers": "外层 ¬ 作用于整项序列存在断言，覆盖同一列同时满足全部条件的情况。",
+      "scope_and_credit": "Er81h 印刷第 179 页末的原句把「不预期存在」明确落在多项式增长，作者为 Paul Erdős。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "下标一的值允许为 1。下标零的 0 是记号，正下标条件由 1 ≤ i 或 1 ≤ n 启用。",
+      "clause": "positive-increasing-sequence",
+      "conclusion": "反向限制到正下标便得到原域的无限严格递增正整数序列，扩展与限制互逆。",
+      "definitions": "StrictMono 为严格递增。零位取 0 时，任意正下标的项严格大于 0。",
+      "dependencies": "只用自然数的次序和 a 0 = 0。无需附加条件来保证原域的正性。",
+      "hypotheses": "将原序列在下标零补 0，因第一项至少为 1，扩展后在全体自然数上严格递增。",
+      "nonvacuity": "任何正整数严格递增序列均可作该扩展，例如 aₙ=n 可说明序列域本身可实现。",
+      "quantifiers": "量化一条定义于所有自然数的函数，实质序列是下标从一开始的部分。",
+      "scope_and_credit": "Er81h 第 179 页方程的索引自一开始，同页下一问也明确写出正整数序列的起点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小下标对 (1,1) 受检。若写成 i<j 就会漏掉包括 (1,1) 在内的全部对角。",
+      "clause": "all-ordered-index-pairs",
+      "conclusion": "目标要求每个符合索引条件的 aᵢ+aⱼ 都满足 Squarefree，与原刊同一行对应。",
+      "definitions": "和在自然数中计算。求和交换性使检查 1 ≤ i ≤ j 等价于检查全部正下标对。",
+      "dependencies": "使用自然数加法交换性及自然数次序，Squarefree 的素数平方含义见下一条。",
+      "hypotheses": "两项都取自所量化的同一条严格递增序列，下标零处的标记不参与求和。",
+      "nonvacuity": "取前两个不同下标即可看到条件也实际约束非对角和。原刊给出了满足完整和条件的序列。",
+      "quantifiers": "每个自然数下标对先接受 1 ≤ i 与 i ≤ j 两道条件，后者同时蕴含 1 ≤ j。",
+      "scope_and_credit": "Er81h 印刷第 179 页末段的首两行明确给出 aᵢ+aⱼ 与 1≤i≤j。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素数 2 同样受检，例如 4 整除一个和时该和失败。合格和的下界是 2。",
+      "clause": "squarefree-positive-sums",
+      "conclusion": "目标的 Squarefree (a i + a j) 等价于对任意素数 p，p² 不整除相应二元和。",
+      "definitions": "自然数的平方自由性可用不存在素数 p 使 p² 整除该数来刻画。一般平方因子可取其底数的素因子。",
+      "dependencies": "冻结文件引入 Mathlib 的 Squarefree。审查据自然数素因子分解核对其数学含义。",
+      "hypotheses": "严格递增与零位为零保证参与求和的项为正，因此这里应用的是正整数的无平方因子定义。",
+      "nonvacuity": "最小可能自和 1+1=2 满足定义，1 与 2 的非对角和为 3，也满足该定义。",
+      "quantifiers": "每个合格正下标对的和都必须避开所有素数平方因子，素数的量词包含在 Squarefree 的含义中。",
+      "scope_and_credit": "原刊在此使用 always squarefree。冻结稿第 13、35 行把标准用语展开为素数平方整除条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第一项的自和已经受检。对角排除偶数项并蕴含每个正项自身无平方因子。",
+      "clause": "diagonal-included",
+      "conclusion": "对角给出每项自和无平方因子，例如偶数 aᵢ 的自和会因 4 整除而不合格。",
+      "definitions": "自和是 aᵢ+aᵢ=2aᵢ。它和非对角和使用同一个 Squarefree 谓词。",
+      "dependencies": "直接对全称量词取 j=i 并用次序自反性，2aᵢ 是两次相加。",
+      "hypotheses": "唯一索引限制是 1≤i≤j，未加入 i≠j。零位条件也不会把下标零纳入对角。",
+      "nonvacuity": "原刊的有序下标写法确实包括相等下标。v1 第 4.3 节的构造也显式处理 i=j。",
+      "quantifiers": "对每个 i≥1 令 j=i，两个索引前提都满足，故同样检验整个对角。",
+      "scope_and_credit": "Er81h 第 179 页原式和 v1 第 4.3 节各自明确保留对角。构造作为已有增长界归功。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实际从 n=1 检查，故底数为正。d=0 允许常数界，但严格递增的无限正整数列必然无界。",
+      "clause": "uniform-polynomial-bound",
+      "conclusion": "任意最终 O(n^d) 的界都可取整到这种形式。反向此形式立刻给出多项式增长。",
+      "definitions": "C≥1，d 为自然数所以 d≥0，n^d 是自然数整数次幂，乘积给出统一的上界。",
+      "dependencies": "将实常数上取整，将任意固定多项式用常数倍整数幂控制，并用有限前缀补齐逐点界。",
+      "hypotheses": "如果原来的多项式界只对充分大的下标成立，有限多个小下标可通过增大 C 一并覆盖。",
+      "nonvacuity": "多项式界本身可实现，例如 aₙ=n 有 C=d=1。猜想关心它与全体和条件能否兼得。",
+      "quantifiers": "先为该序列选定自然数 C、d，随后同一对常数应用于所有 n≥1。",
+      "scope_and_credit": "专指 Er81h 第 179 页末句。v1 定理 8 及 v2 第 1.3 节的多项式下界仍允许更高次数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "273b95a0732f17ecaf9b9155be125db6b7db2926cba68480eff527c01b50cbed",
+  "repository": "lean4human/L4H-20261214-233128-8A91-SquarefreeSumSequencesHaveNoPolynomialGrowth",
+  "reviewer_operation": "site-review-9cvdcR3KfIxwqSAiGE-O4EpZUMeGCImh92aJv5OCc80",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文的 1≤i≤j 保留了自和，末句的否定作用于多项式增长实例的存在。给原题候选列加 a₀=0 后，正项性使零点到任何正下标都严格递增，原二元和不受影响。反向从 Lean 的 a₀=0 和 StrictMono 取得全部正项，并限制到正下标。若原序列以某多项式或最终 O(n^d) 控制，任取不小于相关次数的非负整数指数，将乘法常数取为正整数并增大到覆盖有限个小下标，得到目标使用的逐点界。反向由逐点幂界直接取得多项式增长。即使允许整数列带有有限非正前缀，取严格递增列的正尾并重编号也保留和条件与多项式界。故两边的否定命题等价，证明或反驳同一方向都足以决定此问。跨页的余数限制能推出二元和无平方因子，其完整否证只回答那个带额外余数条件的存在问题。",
+  "source_digest": "0a8fe4b5ecf5ecfe471092dfae66cc7af4ff200616e4d0cb289a75be0589bd6b",
+  "target_id": "proposition"
+}
